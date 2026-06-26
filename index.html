@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#ffffff">
+  <title>我的菜谱</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>我的菜谱</h1>
+      <div class="header-actions">
+        <button type="button" id="btn-import" class="btn-text">导入备份</button>
+        <input type="file" id="import-file" accept="application/json" hidden>
+        <button type="button" id="btn-export" class="btn-text">导出备份</button>
+        <button type="button" id="btn-add" class="btn-primary">添加</button>
+      </div>
+    </header>
+
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="搜索菜名、食材、标签">
+    </div>
+
+    <div class="tags-filter" id="tags-filter"></div>
+
+    <main class="recipe-list" id="recipe-list"></main>
+
+    <div class="empty-state" id="empty-state" style="display:none;">
+      <p>还没有菜谱，点击右上角“添加”开始记录。</p>
+    </div>
+  </div>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-overlay" id="modal-overlay"></div>
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modal-title">添加菜谱</h2>
+        <button type="button" id="btn-close" class="btn-text">关闭</button>
+      </div>
+      <form id="recipe-form" class="recipe-form">
+        <input type="hidden" id="recipe-id">
+
+        <label class="form-label" for="name">菜名</label>
+        <input type="text" id="name" class="form-input" required placeholder="例如：红烧排骨">
+
+        <label class="form-label" for="tags">标签（用逗号分隔）</label>
+        <input type="text" id="tags" class="form-input" placeholder="例如：家常菜, 荤菜, 下饭">
+
+        <label class="form-label" for="ingredients">食材</label>
+        <textarea id="ingredients" class="form-textarea" rows="3" placeholder="排骨 500g、姜片 3片、生抽 2勺..."></textarea>
+
+        <label class="form-label" for="steps">做法</label>
+        <textarea id="steps" class="form-textarea" rows="5" placeholder="1. 排骨冷水下锅焯水..."></textarea>
+
+        <label class="form-label" for="image-file">图片</label>
+        <input type="file" id="image-file" class="form-file" accept="image/*">
+        <input type="text" id="image-url" class="form-input" placeholder="或粘贴图片链接">
+        <img id="image-preview" class="image-preview" src="" alt="预览" style="display:none;">
+
+        <div class="form-actions">
+          <button type="button" id="btn-delete" class="btn-danger" style="display:none;">删除</button>
+          <button type="submit" class="btn-primary" id="btn-save">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
